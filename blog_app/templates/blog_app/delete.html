@@ -1,0 +1,53 @@
+{% extends "blog_app/base.html" %}
+
+{% block head %}
+<title>Delete Confirmation</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffe4e6, #e0f2fe);
+}
+
+/* Center box */
+.delete-box {
+    max-width: 450px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+.btn {
+    width: 120px;
+    margin: 10px;
+}
+</style>
+
+{% endblock %}
+
+{% block body %}
+
+<div class="delete-box">
+
+    <h4 style="color:#0f766e;">
+        Are you sure you want to delete <br>
+        <b>"{{ obj.name }}"</b> ?
+    </h4>
+
+    <hr>
+
+    <!-- YES -->
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes</button>
+    </form>
+
+    <!-- NO -->
+    <a href="/details/{{obj.id}}/" class="btn btn-secondary">No</a>
+
+</div>
+
+{% endblock %}

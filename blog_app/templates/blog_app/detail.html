@@ -1,0 +1,126 @@
+{% extends "blog_app/base.html" %}
+
+{% block body %}
+
+<style>
+    body {
+        background: #f5f7fa;
+    }
+
+    .blog-container {
+        max-width: 800px;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+        animation: fadeUp 0.8s ease;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .blog-title {
+        font-weight: bold;
+    }
+
+    .meta {
+        font-size: 14px;
+        color: gray;
+    }
+
+    .blog-content {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .blog-img {
+        width: 100%;
+        border-radius: 10px;
+        margin: 20px 0;
+        transition: transform 0.4s ease;
+    }
+
+    .blog-img:hover {
+        transform: scale(1.05);
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+</style>
+
+<div class="container">
+
+    <a href="/list/" class="btn btn-dark mb-3">← Back</a>
+
+    <div class="blog-container">
+
+        <h2 class="blog-title">{{ data.title }}</h2>
+
+        <p class="meta">Blog Posted By : {{ data.user }}</p>
+        <p class="meta">Blog Posted on : {{ data.date_created }}</p>
+
+        {% if data.blog_image %}
+            <img src="{{ data.blog_image.url }}" class="blog-img">
+        {% endif %}
+
+        <hr>
+
+        <p class="blog-content">{{ data.body }}</p>
+
+        <hr>
+        <hr>
+
+<!-- ✅ LIKE / DISLIKE -->
+<form method="POST" class="text-center mb-3">
+    {% csrf_token %}
+    <button class="btn btn-success" name="like">👍 Like</button>
+    <button class="btn btn-danger" name="dislike">👎 Dislike</button>
+</form>
+
+<div class="text-center">
+    <p><b>👍 Likes:</b> {{ likes }} | <b>👎 Dislikes:</b> {{ dislikes }}</p>
+</div>
+
+<hr>
+
+<!-- ✅ COMMENT SECTION -->
+<h4>💬 Comments</h4>
+
+<form method="POST" class="mb-3">
+    {% csrf_token %}
+    <input type="text" name="comment_text" class="form-control mb-2" placeholder="Write a comment..." required>
+    <button class="btn btn-primary" name="comment">Post Comment</button>
+</form>
+
+<!-- ✅ SHOW COMMENTS -->
+<div>
+    {% for c in comments %}
+        <div style="background:#f1f1f1; padding:10px; border-radius:8px; margin-bottom:10px;">
+            <b>{{ c.user }}</b> <br>
+            {{ c.text }}
+        </div>
+    {% empty %}
+        <p>No comments yet 😶</p>
+    {% endfor %}
+</div>
+
+        <div class="text-center">
+            <a class="btn btn-warning" href="/edit/{{ data.id }}">Edit</a>
+            <a class="btn btn-danger" href="/delete/{{ data.id }}">Delete</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

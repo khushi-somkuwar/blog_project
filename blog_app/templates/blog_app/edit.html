@@ -1,0 +1,70 @@
+{% extends "blog_app/base.html" %}
+
+{% block head %}
+<title>Edit Page</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #7ee7ef, #6fa8f7);
+}
+
+.edit-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+.edit-card {
+    width: 450px;
+    padding: 30px;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.edit-card h3 {
+    text-align: center;
+}
+
+.edit-card input,
+.edit-card textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.update-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #4facfe;
+    color: white;
+}
+</style>
+
+{% endblock %}
+
+
+{% block body %}
+
+<div class="edit-wrapper">
+    <div class="edit-card">
+
+        <h3>EDIT BLOG</h3>
+        <hr>
+
+        <form method="POST" enctype="multipart/form-data"> 
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="update-btn">Update Blog</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

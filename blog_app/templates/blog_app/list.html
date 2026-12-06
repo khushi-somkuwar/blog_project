@@ -1,0 +1,93 @@
+ {% extends "blog_app/base.html" %}
+
+{% block body %}
+
+<style>
+    body {
+        background: #f5f7fa;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* 🔄 Horizontal scroll container */
+    .scroll-container {
+        display: flex;
+        overflow-x: auto;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* hide scrollbar */
+    .scroll-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 🧩 card design */
+    .blog-card {
+        min-width: 260px;
+        max-width: 260px;
+        flex: 0 0 auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+        padding: 15px;
+        transition: 0.3s;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .blog-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: black;
+    }
+
+    .blog-user {
+        font-size: 14px;
+        color: gray;
+    }
+
+    .btn {
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+    }
+</style>
+
+<h2>Here is list of blogs</h2>
+
+<div style="text-align:center;">
+    <a class="btn btn-primary btn-lg" href="/create/">Create Blog</a>
+</div>
+
+<!-- 🔥 Horizontal Scroll -->
+<div class="scroll-container">
+
+    {% for x in data %}
+    <div class="blog-card">
+
+        <a href="/details/{{x.id}}/">
+            <div class="blog-title">{{ x.title }}</div>
+        </a>
+
+        <p class="blog-user">Posted by: {{ x.user }}</p>
+
+        <hr>
+
+        <a href="/details/{{x.id}}/" class="btn btn-sm btn-primary">
+            Read More
+        </a>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

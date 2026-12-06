@@ -1,0 +1,103 @@
+{% extends "blog_app/base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Create page</title>
+
+<style>
+
+/* Background */
+body {
+    background: linear-gradient(135deg, #dbeafe, #fbcfe8);
+    overflow: hidden;
+}
+
+/* Center form */
+.main-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Form design */
+.form-box {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 20px;
+    width: 380px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Soft moving circles (cute effect) */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: float 6s infinite ease-in-out;
+}
+
+.circle1 {
+    width: 200px;
+    height: 200px;
+    background: #a5b4fc;
+    left: -80px;
+    top: 50px;
+}
+
+.circle2 {
+    width: 150px;
+    height: 150px;
+    background: #f9a8d4;
+    right: -60px;
+    bottom: 80px;
+}
+
+.circle3 {
+    width: 100px;
+    height: 100px;
+    background: #67e8f9;
+    right: 100px;
+    top: 50px;
+}
+
+/* Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-40px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Button */
+.btn-success {
+    width: 100%;
+    border-radius: 10px;
+}
+
+</style>
+{% endblock %}
+
+{% block body %}
+
+<!-- Cute aesthetic shapes -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<!-- Form -->
+<div class="main-box">
+    <div class="form-box">
+        <h3 style="text-align:center;">ADD BLOG</h3>
+        <hr>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-success">ADD BLOG</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

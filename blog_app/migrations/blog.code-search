@@ -1,0 +1,6 @@
+# Query: blogs
+
+1 result - 1 file
+
+blog_app\migrations\0001_initial.py:
+  18:             name='Blog',
